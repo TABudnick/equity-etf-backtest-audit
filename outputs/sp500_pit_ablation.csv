@@ -1,0 +1,6 @@
+Factor,IS_Unmasked_SR,OOS_Unmasked_SR,IS_PIT_Mask_SR,OOS_PIT_Mask_SR,IS_Bias_Drop,OOS_Bias_Drop
+Mom,-0.17,0.65,-0.39,0.27,-0.22,-0.38
+ST_Rev,0.26,-0.29,0.3,-0.05,0.04,0.25
+Low_Vol,-0.8,-1.08,-0.6,-0.58,0.2,0.5
+Illiq,1.03,1.0,0.06,-0.0,-0.97,-1.0
+Mom_LowVol,-0.55,-0.32,-0.53,-0.2,0.02,0.12

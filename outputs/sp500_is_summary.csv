@@ -1,0 +1,5 @@
+Strategy,Total Ret%,CAGR%,Ann Vol%,Excess SR,Max DD%,Beta,Ann Alpha%,Turn(x),Gross Lev
+SLSQP (Gross),-8.23,-1.25,8.88,-0.1,-24.96,-0.09,0.24,20.2,1.7
+SLSQP (Net),-21.89,-3.55,8.9,-0.36,-31.55,-0.09,-2.11,20.2,1.7
+Equal-Weight (Net),-16.78,-2.65,7.05,-0.35,-16.96,-0.12,-1.01,11.59,1.42
+SPY Benchmark,126.57,12.72,19.24,0.62,-33.72,1.0,-0.0,,

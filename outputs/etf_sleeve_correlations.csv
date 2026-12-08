@@ -1,0 +1,6 @@
+Sleeve,Macro_CTA,US_Sec_Mom,Intl_RV_Mom,FI_RV_Mom,US_Sec_Rev
+Macro_CTA,1.0,0.17,0.23,0.31,-0.03
+US_Sec_Mom,0.17,1.0,0.21,0.17,-0.22
+Intl_RV_Mom,0.23,0.21,1.0,0.11,-0.03
+FI_RV_Mom,0.31,0.17,0.11,1.0,0.03
+US_Sec_Rev,-0.03,-0.22,-0.03,0.03,1.0
