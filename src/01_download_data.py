@@ -18,6 +18,7 @@ import requests
 import yfinance as yf
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
 
 ETF_UNIVERSE: dict[str, list[str]] = {
     "US_Sectors": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "VOX", "VNQ"],
@@ -40,7 +41,7 @@ HTTP_HEADERS = {
 def download_sp500_dataset(
     start_dt: dt.date = dt.date(2015, 1, 1),
     end_dt: dt.date = dt.date(2026, 12, 1),
-    out_dir: Path = PROJECT_ROOT,
+    out_dir: Path = DATA_DIR,
 ) -> None:
     """Scrapes current S&P 500 metadata from Wikipedia and downloads daily OHLCV."""
     print(f"[S&P 500] Fetching constituent metadata from {WIKI_SP500_URL}...")
@@ -81,7 +82,7 @@ def download_sp500_dataset(
 def download_etf_dataset(
     start_dt: dt.date = dt.date(2013, 1, 1),
     end_dt: dt.date = dt.date(2026, 12, 1),
-    out_dir: Path = PROJECT_ROOT,
+    out_dir: Path = DATA_DIR,
 ) -> None:
     """Downloads survivorship-free 38-ETF panel, SPY benchmark, and ^IRX T-bill yields."""
     print(f"[ETF] Downloading {len(ALL_ETF_TICKERS)} ETFs + SPY + ^IRX ({start_dt} to {end_dt})...")
@@ -129,7 +130,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    PROJECT_ROOT.mkdir(parents=True, exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.sp500_only and not args.etf_only:
         download_sp500_dataset()

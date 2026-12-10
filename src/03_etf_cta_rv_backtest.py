@@ -42,6 +42,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
 
 # ==========================================
 # 1. Universe Definitions & Macro Risk Budgets
@@ -68,12 +69,17 @@ MACRO_RISK_BUDGETS: Dict[str, Tuple[List[str], float]] = {
 # 2. Data Loading
 # ==========================================
 def _resolve_file(filename: str) -> Path:
-    candidates = [PROJECT_ROOT / filename, Path.cwd() / filename]
+    candidates = [
+        DATA_DIR / filename,
+        PROJECT_ROOT / filename,
+        Path.cwd() / filename,
+        Path.cwd() / "data" / filename,
+    ]
     for path in candidates:
         if path.exists():
             return path
     raise FileNotFoundError(
-        f"Could not find {filename} in {PROJECT_ROOT} or {Path.cwd()}. "
+        f"Could not find {filename} in {DATA_DIR}, {PROJECT_ROOT}, or {Path.cwd()}. "
         "Run `python src/01_download_data.py --etf-only` first."
     )
 

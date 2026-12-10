@@ -35,6 +35,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
 WIKI_SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 HTTP_HEADERS = {
     "User-Agent": (
@@ -48,12 +49,17 @@ HTTP_HEADERS = {
 # 1. Data Loading & Point-in-Time Entry Mask
 # ==========================================
 def _resolve_file(filename: str) -> Path:
-    candidates = [PROJECT_ROOT / filename, Path.cwd() / filename]
+    candidates = [
+        DATA_DIR / filename,
+        PROJECT_ROOT / filename,
+        Path.cwd() / filename,
+        Path.cwd() / "data" / filename,
+    ]
     for path in candidates:
         if path.exists():
             return path
     raise FileNotFoundError(
-        f"Could not find {filename} in {PROJECT_ROOT} or {Path.cwd()}. "
+        f"Could not find {filename} in {DATA_DIR}, {PROJECT_ROOT}, or {Path.cwd()}. "
         "Run `python src/01_download_data.py --sp500-only` first."
     )
 
@@ -81,7 +87,8 @@ def get_sp500_metadata(
     force_refresh: bool = False,
 ) -> pd.DataFrame:
     """Loads cached S&P 500 metadata or fetches it from Wikipedia."""
-    csv_path = PROJECT_ROOT / csv_filename
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    csv_path = DATA_DIR / csv_filename
     if csv_path.exists() and not force_refresh:
         meta_df = pd.read_csv(csv_path)
         if {"Symbol", "Date added"}.issubset(meta_df.columns):
